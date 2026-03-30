@@ -1,5 +1,7 @@
 # Weakly Supervised Deep Learning for Mesothelioma Subtyping
 
+![Heatmap](heatmaps.png)
+
 This project presents a deep learning pipeline for the classification of malignant pleural mesothelioma (MPM) subtypes from whole-slide histopathology images (WSIs) using weakly supervised learning.
 
 The approach is based on Multiple Instance Learning (MIL) and the CLAM framework, and includes a novel extension based on self-supervised contrastive learning using SimCLR.
