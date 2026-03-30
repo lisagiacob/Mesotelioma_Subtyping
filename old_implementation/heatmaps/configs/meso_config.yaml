@@ -1,0 +1,42 @@
+# heatmaps/configs/meso_config.yaml
+
+exp_arguments:
+  n_classes: 3
+  class_names: ["E", "B", "S"]     # Epithelioid, Biphasic, Sarcomatoid
+  save_exp_code: "meso_mpm"
+  raw_save_dir: "../save/heatmaps/heatmap_raw_results"
+  production_save_dir: "../save/heatmaps/heatmap_production_results"
+  batch_size: 256                  # non usato pesantemente qui ma lo mantengo
+  alpha: 0.5                       # blending heatmap / WSI
+
+data_arguments:
+  slide_dir: "../dataset/wsi"      # cartella con .ndpi
+  slide_ext: ".ndpi"
+
+  h5_dir: "../dataset/feature_vectors"       # gli stessi .h5 usati in training (H5BagsDataset)
+  coord_csv_dir: "../dataset/coords_csv"    # un csv per slide_id, stesso stem
+
+  process_list: "meso_heatmap_list.csv"
+  # CSV con colonne: slide_id,label
+  # esempio:
+  # slide_id,label
+  # M-01-E_resnet50_l3,E
+
+  label_dict:
+    E: 0
+    B: 1
+    S: 2
+
+  patch_size: 256                  # patch usati per le features
+
+model_arguments:
+  ckpt_path: "../save/prova_topk/clam_mpm_best.pt"  # il checkpoint che hai salvato nel training
+  embed_dim: 1024                   # 1024 per resnet50_trunc; 512 per CONCH/UNI ecc.
+  model_size: "small"
+  drop_out: 0.25
+  k_sample: 8
+
+sample_arguments:
+  # top-k patch da salvare
+  k_top: 15
+  seed: 1
